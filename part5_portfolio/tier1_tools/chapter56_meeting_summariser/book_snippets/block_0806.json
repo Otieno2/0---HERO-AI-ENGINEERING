@@ -1,0 +1,22 @@
+{
+    "overview": "The group planned a workshop date and room.",
+    "decisions": [
+        {
+            "text": "The workshop will move to 12 December.",
+            "evidence_quote": "We agreed to move the workshop to 12 December."
+        }
+    ],
+    "action_items": [
+        {
+            "task": "Confirm the training room.",
+            "owner": "Brian",
+            "due_date": "Friday",
+            "evidence_quote": "I will confirm the training room by Friday.",
+            "timestamp": "00:00:07.000"
+        }
+    ],
+    "open_questions": [
+        "Should participants bring laptops?"
+    ],
+    "uncertainties": []
+}

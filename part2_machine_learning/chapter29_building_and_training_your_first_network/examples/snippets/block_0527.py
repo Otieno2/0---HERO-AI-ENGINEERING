@@ -1,0 +1,5 @@
+model.train()
+optimizer.zero_grad()
+loss = loss_fn(model(X_train_t), y_train_t)
+loss.backward()
+optimizer.step()

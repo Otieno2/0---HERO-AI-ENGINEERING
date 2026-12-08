@@ -1,0 +1,30 @@
+services:
+    ollama:
+        image: ollama/ollama:latest
+        volumes:
+            - ollama_data:/root/.ollama
+        ports:
+            - "127.0.0.1:11434:11434"
+        restart: unless-stopped
+
+    api:
+        build: .
+        environment:
+            HERO_APP_ENVIRONMENT: development
+            HERO_OLLAMA_URL: http://ollama:11434
+            HERO_CHAT_MODEL: gemma3:1b
+            HERO_EMBED_MODEL: embeddinggemma
+            HERO_CHROMA_PATH: /app/data/chroma
+            HERO_HISTORY_PATH: /app/data/history.jsonl
+            HERO_UPLOAD_TEMP_DIR: /app/data/uploads_tmp
+        ports:
+            - "127.0.0.1:8000:8000"
+        volumes:
+            - rag_data:/app/data
+        depends_on:
+            - ollama
+        restart: unless-stopped
+
+volumes:
+    ollama_data:
+    rag_data:

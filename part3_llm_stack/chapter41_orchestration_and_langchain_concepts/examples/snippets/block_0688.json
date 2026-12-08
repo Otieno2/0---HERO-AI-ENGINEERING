@@ -1,0 +1,8 @@
+{
+  "run_id": "research-2026-001",
+  "status": "awaiting_approval",
+  "current_step": "proposed_patch_review",
+  "completed_steps": ["inspect_repo", "run_tests"],
+  "attempts": {"run_tests": 1},
+  "approval_required": true
+}

@@ -1,0 +1,1 @@
+A vector is an ordered collection of numbers. Embeddings map text into numerical vectors for similarity search.

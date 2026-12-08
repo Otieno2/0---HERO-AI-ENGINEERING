@@ -1,0 +1,7 @@
+{
+  "claim": "A high retrieval score does not prove answer faithfulness.",
+  "source_id": "PAPER-A",
+  "page": 1,
+  "section": "Limitation",
+  "quote": "A high retrieval score does not prove that a generated answer is faithful."
+}

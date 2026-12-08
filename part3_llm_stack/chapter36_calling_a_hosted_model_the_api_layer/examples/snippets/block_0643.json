@@ -1,0 +1,4 @@
+{"event": "llm_call", "request_id": "chatcmpl-1", "attempt": 1, "status": 200,
+ "model": "...", "prompt_tokens": 41, "completion_tokens": 9,
+ "seconds": 0.258, "ttft": 0.007, "finish_reason": "stop",
+ "idempotency_key": null, "template_hash": "3f9c1a7b20de"}

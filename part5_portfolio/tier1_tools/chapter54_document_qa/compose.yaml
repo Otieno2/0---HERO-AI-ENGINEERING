@@ -1,0 +1,13 @@
+services:
+  document-qa:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      HERO_DATA_DIR: /app/data
+      HERO_API_TOKEN: ${HERO_API_TOKEN:-}
+    volumes:
+      - document_qa_data:/app/data
+    restart: unless-stopped
+volumes:
+  document_qa_data:

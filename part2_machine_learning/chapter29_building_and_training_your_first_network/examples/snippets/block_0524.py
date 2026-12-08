@@ -1,0 +1,5 @@
+scaler = StandardScaler().fit(X_train)
+X_train_t = torch.tensor(scaler.transform(X_train), dtype=torch.float32)
+X_test_t = torch.tensor(scaler.transform(X_test), dtype=torch.float32)
+y_train_t = torch.tensor(y_train, dtype=torch.float32).unsqueeze(1)
+y_test_t = torch.tensor(y_test, dtype=torch.float32).unsqueeze(1)

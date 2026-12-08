@@ -1,0 +1,5 @@
+rows = load_jsonl(input_path)
+clean = deduplicate(rows)
+train_rows, validation_rows = split_by_group(clean, validation_fraction=0.2)
+write_jsonl(train_rows, output_dir / "train.jsonl")
+write_jsonl(validation_rows, output_dir / "validation.jsonl")

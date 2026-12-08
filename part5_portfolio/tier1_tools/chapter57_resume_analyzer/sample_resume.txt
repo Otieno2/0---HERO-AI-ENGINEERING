@@ -1,0 +1,17 @@
+Jordan Example
+Email: jordan@example.invalid
+Phone: +1 555 010 2020
+
+PROFILE
+Software developer with experience building Python utilities and testing services.
+
+EXPERIENCE
+Software Assistant, Example Lab
+- Wrote Python scripts to clean CSV files and automate repeatable data checks.
+- Built a small HTTP API for submitting and validating project records.
+- Added unit tests for input validation and failure cases.
+
+EDUCATION
+Diploma in Computing, Example College
+
+Date of birth: 01 January 2000

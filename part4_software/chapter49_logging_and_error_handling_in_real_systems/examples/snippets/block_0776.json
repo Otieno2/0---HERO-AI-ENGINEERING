@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-01T10:14:22.310000+00:00","level":"INFO","logger":"hero.api","message":"request_completed","request_id":"req-72","method":"POST","path":"/v1/questions","status_code":200,"duration_ms":84.6}

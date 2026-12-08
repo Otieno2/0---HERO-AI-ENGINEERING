@@ -1,0 +1,7 @@
+{
+  "goal": "Prepare a local document question-answering demo",
+  "decisions": ["Use text and Markdown files first"],
+  "constraints": ["Must work without a hosted model API"],
+  "open_questions": ["Which PDF files should be included?"],
+  "next_action": "Test ingestion on two sample documents"
+}

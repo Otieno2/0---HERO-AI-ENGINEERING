@@ -1,0 +1,16 @@
+{
+  "queries": {
+    "password_reset": {
+      "relevant": ["policy-01", "guide-03"],
+      "retrieved": ["policy-01", "archive-02", "guide-03"]
+    },
+    "report_incident": {
+      "relevant": ["security-04"],
+      "retrieved": ["faq-01", "security-04", "policy-02"]
+    },
+    "refund": {
+      "relevant": ["billing-07"],
+      "retrieved": ["billing-07", "billing-08"]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Retrieval finds candidate passages relevant to a question. A retrieval score does not prove that a generated answer is faithful.

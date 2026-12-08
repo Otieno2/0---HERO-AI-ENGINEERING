@@ -1,0 +1,19 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      HERO_APP_ENVIRONMENT: production
+      HERO_REQUIRE_API_TOKEN: "true"
+      HERO_OLLAMA_URL: http://ollama:11434
+    secrets:
+      - api_token

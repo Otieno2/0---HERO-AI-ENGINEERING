@@ -1,0 +1,15 @@
+diff --git a/calculator.py b/calculator.py
+index 44bf123..d82ba45 100644
+--- a/calculator.py
++++ b/calculator.py
+@@ -1,5 +1,9 @@
+ def add(a: float, b: float) -> float:
+     return a + b
+
+
++def multiply(a: float, b: float) -> float:
++    return a * b
++
++
+ def subtract(a: float, b: float) -> float:
+     return a - b

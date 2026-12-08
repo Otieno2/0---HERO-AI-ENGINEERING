@@ -1,0 +1,2 @@
+Contact Amina at amina@example.test or +254 700 123 456.
+Demo-only token: sk-THISISNOTAREALKEY123456

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zero-to-hero-companion"
+version = "0.1.0"
+description = "Companion examples and portfolio projects for 0 to HERO"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "httpx>=0.27,<1"]
+api = ["fastapi>=0.110,<1", "uvicorn>=0.27,<1", "pypdf>=4,<7"]
+ml = ["numpy>=1.26,<3", "scikit-learn>=1.4,<2", "pandas>=2.1,<4"]
+training = ["torch>=2.2", "transformers>=4.45", "peft>=0.13"]
+chroma = ["chromadb>=0.5,<2"]
+
+[tool.setuptools.packages.find]
+where = ["shared"]
+
+[tool.pytest.ini_options]
+testpaths = [
+  "tests",
+  "part5_portfolio/tier1_tools/chapter54_document_qa/backend/tests",
+  "part5_portfolio/tier1_tools/chapter55_email_assistant/tests",
+  "part5_portfolio/tier1_tools/chapter56_meeting_summariser/tests",
+  "part5_portfolio/tier1_tools/chapter57_resume_analyzer/tests",
+  "part5_portfolio/tier2_systems/chapter58_domain_rag/tests",
+  "part5_portfolio/tier2_systems/chapter59_domain_specific_fine_tuning/tests",
+  "part5_portfolio/tier2_systems/chapter60_tool_agent/tests",
+  "part5_portfolio/tier3_autonomous/chapter61_github_repository_agent/tests",
+  "part5_portfolio/tier3_autonomous/chapter62_research_agent/tests",
+  "capstone/tests",
+  "part5_portfolio/additional_practice/project10_csv_quality_auditor/tests",
+  "part5_portfolio/additional_practice/project11_support_ticket_triage/tests",
+  "part5_portfolio/additional_practice/project12_rag_evaluation_lab/tests",
+  "part5_portfolio/additional_practice/project13_ai_usage_cost_monitor/tests",
+  "part5_portfolio/additional_practice/project14_pii_redaction_auditor/tests",
+]
+addopts = "-ra"
+pythonpath = ["shared"]

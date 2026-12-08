@@ -1,0 +1,1 @@
+    remainder = number % 2

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0 → HERO Document Q&amp;A</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 850px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    section { border: 1px solid #8886; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+    input, button, textarea { font: inherit; padding: .55rem; max-width: 100%; }
+    textarea { width: 100%; min-height: 5rem; box-sizing: border-box; }
+    .muted { opacity: .7; } .source { border-left: 3px solid #777; padding-left: .8rem; margin: .8rem 0; }
+    #status { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <h1>Document Q&amp;A</h1>
+  <p class="muted">Local teaching application. Answers are grounded in retrieved text; inspect every source before relying on it.</p>
+  <label>API token (only if your server requires one): <input id="token" type="password" autocomplete="off"></label>
+  <section>
+    <h2>1. Add a document</h2>
+    <input id="file" type="file" accept=".txt,.md,text/plain">
+    <button id="upload">Upload and index</button>
+    <ul id="documents"></ul>
+  </section>
+  <section>
+    <h2>2. Ask a question</h2>
+    <textarea id="question" placeholder="Ask something stated in your document"></textarea>
+    <button id="ask">Search documents</button>
+    <p id="answer"></p>
+    <div id="sources"></div>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+<script>
+const byId = id => document.getElementById(id);
+function headers() {
+  const value = byId('token').value.trim();
+  return value ? {'X-API-Key': value} : {};
+}
+function showStatus(message) { byId('status').textContent = message; }
+async function refreshDocuments() {
+  const response = await fetch('/v1/documents', {headers: headers()});
+  if (!response.ok) throw new Error(await response.text());
+  const payload = await response.json();
+  const list = byId('documents'); list.replaceChildren();
+  for (const item of payload.documents) {
+    const li = document.createElement('li');
+    li.textContent = `${item.filename} (${item.chunks} chunks)`; list.append(li);
+  }
+}
+byId('upload').addEventListener('click', async () => {
+  const file = byId('file').files[0]; if (!file) { showStatus('Choose a text or Markdown file first.'); return; }
+  const form = new FormData(); form.append('file', file);
+  const button = byId('upload'); button.disabled = true; showStatus('Uploading…');
+  try {
+    const response = await fetch('/v1/documents', {method: 'POST', headers: headers(), body: form});
+    if (!response.ok) throw new Error(await response.text());
+    const result = await response.json(); showStatus(`${result.filename}: indexed ${result.chunks} chunks.`);
+    await refreshDocuments();
+  } catch (error) { showStatus(error.message); }
+  finally { button.disabled = false; }
+});
+byId('ask').addEventListener('click', async () => {
+  const button = byId('ask'); button.disabled = true; showStatus('Searching…');
+  byId('answer').textContent = ''; byId('sources').replaceChildren();
+  try {
+    const response = await fetch('/v1/question', {method: 'POST', headers: {'Content-Type':'application/json', ...headers()}, body: JSON.stringify({question: byId('question').value})});
+    if (!response.ok) throw new Error(await response.text());
+    const result = await response.json();
+    byId('answer').textContent = `${result.status}: ${result.answer}`;
+    for (const source of result.sources || []) {
+      const p = document.createElement('p'); p.className = 'source';
+      p.textContent = `${source.source} (${source.chunk_id}): ${source.quote}`;
+      byId('sources').append(p);
+    }
+    showStatus('Done. Verify the quoted passages in the original document.');
+  } catch (error) { showStatus(error.message); }
+  finally { button.disabled = false; }
+});
+refreshDocuments().catch(error => showStatus(error.message));
+</script>
+</body></html>

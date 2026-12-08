@@ -1,0 +1,6 @@
+{
+  "instruction": "Explain how an incident is reported.",
+  "input": "A suspected phishing message was opened.",
+  "output": "Report the suspected incident promptly. Preserve the message and record when it was noticed.",
+  "group_id": "incident-reporting-01"
+}

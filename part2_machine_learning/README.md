@@ -1,0 +1,15 @@
+# Part2 Machine Learning
+
+- [Chapter 19: What machine learning actually is](chapter19_what_machine_learning_actually_is/CHAPTER_README.md)
+- [Chapter 20: The three families: supervised, unsupervised, reinforcement](chapter20_the_three_families_supervised_unsupervised_reinforcement/CHAPTER_README.md)
+- [Chapter 21: Data, features and labels; cleaning and splitting](chapter21_data_features_and_labels_cleaning_and_splitting/CHAPTER_README.md)
+- [Chapter 22: Regression: predicting a number](chapter22_regression_predicting_a_number/CHAPTER_README.md)
+- [Chapter 23: Classification: predicting a category](chapter23_classification_predicting_a_category/CHAPTER_README.md)
+- [Chapter 24: Clustering: finding groups nobody labelled](chapter24_clustering_finding_groups_nobody_labelled/CHAPTER_README.md)
+- [Chapter 25: Evaluation, overfitting and underfitting](chapter25_evaluation_overfitting_and_underfitting/CHAPTER_README.md)
+- [Chapter 26: Milestone: three working models](chapter26_milestone_three_working_models/CHAPTER_README.md)
+- [Chapter 27: Neural networks, explained before they are named](chapter27_neural_networks_explained_before_they_are_named/CHAPTER_README.md)
+- [Chapter 28: Tensors and PyTorch fundamentals](chapter28_tensors_and_pytorch_fundamentals/CHAPTER_README.md)
+- [Chapter 29: Building and training your first network](chapter29_building_and_training_your_first_network/CHAPTER_README.md)
+- [Chapter 30: What backpropagation is actually doing](chapter30_what_backpropagation_is_actually_doing/CHAPTER_README.md)
+- [Chapter 31: Saving, loading and Milestone — a trained network of your own](chapter31_saving_loading_and_milestone_a_trained_network_of_your_own/CHAPTER_README.md)

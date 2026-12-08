@@ -1,0 +1,13 @@
+[project]
+name = "notekit"
+version = "0.1.0"
+description = "A tiny note store used as the book's Part 1 project"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+notekit = "notekit.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

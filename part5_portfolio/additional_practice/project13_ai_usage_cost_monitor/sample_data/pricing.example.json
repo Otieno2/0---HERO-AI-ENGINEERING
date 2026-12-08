@@ -1,0 +1,4 @@
+{
+  "demo-small": {"input_usd_per_1k": 0.001, "output_usd_per_1k": 0.002},
+  "demo-large": {"input_usd_per_1k": 0.01, "output_usd_per_1k": 0.02}
+}

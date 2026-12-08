@@ -1,0 +1,14 @@
+{
+    "criteria": [
+        {
+            "id": "python",
+            "label": "Python programming",
+            "description": "Evidence of writing, maintaining or testing Python software."
+        },
+        {
+            "id": "apis",
+            "label": "API development",
+            "description": "Evidence of building or integrating HTTP APIs."
+        }
+    ]
+}
